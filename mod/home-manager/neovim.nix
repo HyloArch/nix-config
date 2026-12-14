@@ -5,7 +5,6 @@
       lua-language-server
       nil
       rust-analyzer
-      clang-tools
       typescript-language-server
       java-language-server
       stylua
