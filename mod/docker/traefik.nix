@@ -9,6 +9,11 @@
       image = "traefik:latest";
       extraOptions = [
         "--security-opt=no-new-privileges"
+        "--label=traefik.http.routers.traefik.rule=Host(`traefik.\${DOMAIN}`)"
+        "--label=traefik.http.middlewares.traefik-auth.basicauth.users=\${TRAEFIK_DASHBOARD_CREDENTIALS}"
+        "--label=traefik.http.routers.traefik-secure.rule=Host(`traefik.\${DOMAIN}`)"
+        "--label=traefik.http.routers.traefik-secure.tls.domains[0].main=\${DOMAIN}"
+        "--label=traefik.http.routers.traefik-secure.tls.domains[0].sans=*.\${DOMAIN}"
       ];
       environmentFiles = [
         "/etc/traefik/.env"
@@ -35,18 +40,13 @@
       labels = {
         "traefik.enable" = "true";
         "traefik.http.routers.traefik.entrypoints" = "http";
-        "traefik.http.routers.traefik.rule" = "Host(`traefik.\${DOMAIN}`)";
-        "traefik.http.middlewares.traefik-auth.basicauth.users" = "\${TRAEFIK_DASHBOARD_CREDENTIALS}";
         "traefik.http.middlewares.traefik-https-redirect.redirectscheme.scheme" = "https";
         "traefik.http.middlewares.sslheader.headers.customrequestheaders.X-Forwarded-Proto" = "https";
         "traefik.http.routers.traefik.middlewares" = "traefik-https-redirect";
         "traefik.http.routers.traefik-secure.entrypoints" = "https";
-        "traefik.http.routers.traefik-secure.rule" = "Host(`traefik.\${DOMAIN}`)";
         "traefik.http.routers.traefik-secure.middlewares" = "traefik-auth";
         "traefik.http.routers.traefik-secure.tls" = "true";
         "traefik.http.routers.traefik-secure.tls.certresolver" = "cloudflare";
-        "traefik.http.routers.traefik-secure.tls.domains[0].main" = "\${DOMAIN}";
-        "traefik.http.routers.traefik-secure.tls.domains[0].sans" = "*.\${DOMAIN}";
         "traefik.http.routers.traefik-secure.service" = "api@internal";
       };
     };
