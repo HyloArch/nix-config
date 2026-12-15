@@ -7,7 +7,7 @@
     (getModule /docker/cloudflared.nix)
     (getModule /docker/cloudflare-ddns.nix)
     (getModule /docker/crowdsec.nix)
-    # (getModule /docker/pterodactyl-panel.nix)
+    (getModule /docker/pterodactyl-panel.nix)
   ];
   users.hyloarch = {
     homeDirectory = "/home/hyloarch";

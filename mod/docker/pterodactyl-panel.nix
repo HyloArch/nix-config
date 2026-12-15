@@ -32,7 +32,7 @@
     virtualisation.oci-containers.containers.panel = {
       image = "ghcr.io/pterodactyl/panel:latest";
       extraOptions = [
-        "--stop-timeout=30"
+        "--stop-timeout=90"
       ];
       environmentFiles = [
         "/etc/pterodactyl-panel/.env"
@@ -51,6 +51,9 @@
         "/srv/pterodactyl/logs:/app/storage/logs"
         "/srv/pterodactyl/extensions:/app/extensions"
         "/srv/pterodactyl/extension-assets:/app/public/assets/extensions"
+      ];
+      networks = [
+        "proxy"
       ];
     };
   };
