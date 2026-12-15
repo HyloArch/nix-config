@@ -6,7 +6,7 @@
     ./redis.nix
   ];
   config = {
-    virtualisation.oci-containers.containers.mariadb = {
+    virtualisation.oci-containers.containers.database = {
       image = "mariadb:11.4";
       environment = {
         MARIADB_RANDOM_ROOT_PASSWORD = "yes";
@@ -19,13 +19,19 @@
       volumes = [
         "/srv/pterodactyl/database:/var/lib/mysql"
       ];
+      networks = [
+        "pterodactyl"
+      ];
     };
 
-    virtualisation.oci-containers.containers.redis = {
+    virtualisation.oci-containers.containers.cache = {
       image = "redis:7.4-alpine";
       cmd = [ "redis-server" "--appendonly" "yes" ];
       volumes = [
         "/srv/pterodactyl/redis:/data"
+      ];
+      networks = [
+        "pterodactyl"
       ];
     };
 
@@ -35,14 +41,14 @@
         "--stop-timeout=90"
       ];
       environmentFiles = [
-        "/etc/pterodactyl-panel/.env"
+        "/srv/pterodactyl/var/.env"
       ];
       ports = [
         "834:834"
       ];
       dependsOn = [
-        "mariadb"
-        "redis"
+        "database"
+        "cache"
       ];
       volumes = [
         "/srv/pterodactyl/var:/app/var"
@@ -54,6 +60,7 @@
       ];
       networks = [
         "proxy"
+        "pterodactyl"
       ];
     };
   };
