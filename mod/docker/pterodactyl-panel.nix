@@ -2,10 +2,9 @@
 {
   imports = [
     ./docker.nix
-    ./mariadb.nix
-    ./redis.nix
   ];
   config = {
+    networking.firewall.allowedTCPPorts = [ 834 ];
     virtualisation.oci-containers.containers.database = {
       image = "mariadb:11.4";
       environment = {
