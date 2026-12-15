@@ -29,11 +29,10 @@
         "--security-opt=no-new-privileges"
       ];
       environment = {
-        CROWDSEC_BOUNCER_API_KEY = "eC2AqiLxPg0NCtzqonE4FJhvSnUvJkwJdhYn77tX7FY";
         CROWDSEC_AGENT_HOST = "crowdsec:8080";
       };
       environmentFiles = [
-        "/etc/traefik/.env"
+        "/etc/crowdsec/.env"
       ];
       networks = [
         "proxy"
