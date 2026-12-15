@@ -1,7 +1,7 @@
 { ... }:
 {
   imports = [
-    "./docker.nix"
+    ./docker.nix
   ];
   config = {
     virtualisation.oci-containers.containers.crowdsec = {
